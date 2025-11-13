@@ -1,0 +1,10 @@
+[
+  {
+    "name": "test",
+    "primaryColor": "#ff0000",
+    "accentColor": "#00ff00",
+    "backgroundColor": "#1eff00",
+    "borderRadius": 6,
+    "shadowSize": 16
+  }
+]

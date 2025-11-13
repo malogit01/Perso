@@ -1,0 +1,377 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #ecf0f1;
+    --accent-color: #3498db;
+    --text-color: #333;
+    --border-radius: 4px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    background-color: #f5f6fa;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.left-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* Style Panel */
+.style-panel {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 20px 0;
+}
+
+.style-section {
+    margin-bottom: 20px;
+}
+
+.style-section > label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.color-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.color-picker label {
+    width: 80px;
+}
+
+.color-picker input[type="color"] {
+    width: 50px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+}
+
+.range-slider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.range-slider label {
+    width: 80px;
+}
+
+.range-slider input[type="range"] {
+    flex: 1;
+}
+
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+}
+
+.themes-section {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.save-theme {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.save-theme input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+}
+
+.saved-themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.theme-item {
+    padding: 10px;
+    background: var(--secondary-color);
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.style-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    background: white;
+    color: var(--primary-color);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn.primary {
+    background: var(--accent-color);
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.form-container {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 14px;
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.input-with-button {
+    display: flex;
+    gap: 10px;
+}
+
+.input-with-button input {
+    flex: 1;
+}
+
+.preview-container {
+    background: var(--secondary-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.shortcut-preview {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.shortcut-preview img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+#shortcutsContainer {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#shortcutsContainer {
+    padding: 16px;
+    gap: 16px;
+}
+
+#shortcutsContainer.grid-view {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+#shortcutsContainer.list-view {
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+/* Style de base pour tous les raccourcis */
+.shortcut {
+    cursor: pointer;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.shortcut:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent-color);
+}
+
+/* Mode grille */
+.grid-view .shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    height: 120px;
+}
+
+.grid-view .shortcut img {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 8px;
+    object-fit: contain;
+}
+
+.grid-view .shortcut-info {
+    width: 100%;
+    text-align: center;
+}
+
+.grid-view .shortcut-description {
+    display: none;
+}
+
+/* Mode liste */
+.list-view .shortcut {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 12px;
+}
+
+.list-view .shortcut img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.list-view .shortcut-info {
+    flex: 1;
+}
+
+/* Missing / broken image placeholder styling */
+.shortcut img.missing {
+    background: #f0f2f3;
+    width: 64px;
+    height: 64px;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Slightly reduce card inner margins to give more room to the icon */
+.grid-view .shortcut {
+    padding: 6px;
+}
+
+.shortcut img {
+    object-fit: contain;
+    display: block;
+    background: transparent;
+    border-radius: 8px;
+    margin: 0 auto;
+    object-position: center;
+    box-sizing: border-box;
+}
+
+.shortcut-name {
+    font-weight: 500;
+    font-size: 0.9em;
+    line-height: 1.2;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.shortcut-description {
+    color: #666;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.list-view .shortcut-info {
+    flex: 1;
+}

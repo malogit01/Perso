@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de raccourcis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestionnaire de raccourcis</h1>
+            <div class="header-controls">
+                <div class="left-controls">
+                    <button id="toggleFormBtn" class="btn">Ajouter un raccourci</button>
+                    <button id="toggleViewBtn" class="btn">Mode Liste</button>
+                </div>
+                <button id="toggleStyleBtn" class="btn">Personnaliser</button>
+            </div>
+
+            <!-- Panneau de style -->
+            <div id="stylePanel" class="style-panel hidden">
+                <form id="styleForm">
+                    <h3>Personnalisation</h3>
+                    
+                    <div class="style-section">
+                        <label>Thème prédéfini</label>
+                        <select id="presetTheme">
+                            <option value="default">Par défaut</option>
+                            <option value="modern">Moderne</option>
+                            <option value="soft">Arrondi nuage</option>
+                            <option value="sharp">Angles vifs</option>
+                            <option value="dark">Sombre</option>
+                        </select>
+                    </div>
+
+                    <div class="style-section">
+                        <label>Couleurs</label>
+                        <div class="color-picker">
+                            <label>Principal:</label>
+                            <input type="color" id="primaryColor">
+                        </div>
+                        <div class="color-picker">
+                            <label>Accent:</label>
+                            <input type="color" id="accentColor">
+                        </div>
+                        <div class="color-picker">
+                            <label>Fond:</label>
+                            <input type="color" id="backgroundColor">
+                        </div>
+                    </div>
+
+                    <div class="style-section">
+                        <label>Style des cartes</label>
+                        <div class="range-slider">
+                            <label>Arrondi:</label>
+                            <input type="range" id="borderRadius" min="0" max="20" step="2">
+                        </div>
+                        <div class="range-slider">
+                            <label>Ombre:</label>
+                            <input type="range" id="shadowSize" min="0" max="20" step="2">
+                        </div>
+                    </div>
+
+                    <div class="themes-section">
+                        <h4>Thèmes sauvegardés</h4>
+                        <div class="save-theme">
+                            <input type="text" id="themeName" placeholder="Nom du thème">
+                            <button type="button" id="saveTheme" class="btn">Sauvegarder</button>
+                        </div>
+                        <div id="savedThemes" class="saved-themes">
+                            <!-- Les thèmes sauvegardés seront ajoutés ici -->
+                        </div>
+                    </div>
+
+                    <div class="style-actions">
+                        <button type="button" id="applyStyle" class="btn primary">Appliquer</button>
+                        <button type="button" id="closeStyle" class="btn">Fermer</button>
+                    </div>
+                </form>
+            </div>
+        </header>
+
+        <div id="shortcutForm" class="form-container hidden">
+            <form id="addShortcutForm">
+                <div class="form-grid">
+                    <div class="form-fields">
+                        <div class="form-group">
+                            <label for="name">Nom *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="path">Chemin du fichier *</label>
+                            <div class="input-with-button">
+                                <input type="text" id="path" required readonly>
+                                <button type="button" id="browseFile" class="btn">Parcourir</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="iconPath">Icône (optionnel)</label>
+                            <div class="input-with-button">
+                                <input type="text" id="iconPath" readonly>
+                                <button type="button" id="browseIcon" class="btn">Parcourir</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description (optionnelle)</label>
+                            <textarea id="description"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="preview-container">
+                        <h3>Aperçu</h3>
+                        <div class="shortcut-preview">
+                            <img id="previewIcon" src="" alt="">
+                            <span id="previewName"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">Ajouter</button>
+                    <button type="button" class="btn" id="cancelForm">Annuler</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="shortcutsContainer" class="grid-view"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
